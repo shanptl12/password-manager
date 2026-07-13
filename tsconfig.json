@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",                          // Modern JS output (Vite handles transpilation)
+    "module": "ESNext",                          // ES module output (matching Vite's native ESM)
+    "moduleResolution": "bundler",               // Resolve imports like Vite does (no Node resolution)
+    "jsx": "react-jsx",                          // React 18 JSX transform (no need to import React)
+    "strict": true,                              // Enable all strict type checks
+    "noEmit": true,                              // TypeScript check only; Vite handles bundling
+    "isolatedModules": true,                     // Required for Vite's per-file transpilation
+    "esModuleInterop": true,                     // Allow default imports from CJS modules
+    "skipLibCheck": true,                        // Skip type-checking dependencies for faster checks
+    "forceConsistentCasingInFileNames": true,    // Catch cross-platform casing mismatches
+    "resolveJsonModule": true,                   // Allow JSON imports
+    "allowImportingTsExtensions": true,          // Allow .ts imports in source files (Vite handles)
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]     // Browser API types including Web Crypto
+  },
+  "include": ["src"]                             // Only check source files, not config or build output
+}

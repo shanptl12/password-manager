@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport meta ensures proper scaling on mobile devices (PWA requirement) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Theme color controls the browser UI color (address bar, task switcher) on mobile -->
+    <meta name="theme-color" content="#1a73e8" />
+    <!-- iOS Safari PWA meta tags — these are required for "Add to Home Screen" on iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- iOS home screen icon (must be at least 192x192 for iOS) -->
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <!-- PWA manifest — controls install prompt, display mode, icons, and theme -->
+    <link rel="manifest" href="manifest.json" />
+    <title>Password Manager</title>
+  </head>
+  <body>
+    <!-- Root mount point — React creates the entire UI inside this element -->
+    <div id="root"></div>
+    <!-- Vite loads this as an ES module entry point; resolves .tsx files automatically -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
