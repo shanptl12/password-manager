@@ -8,7 +8,7 @@
   --bg: #f2f3f7;
   --surface: #ffffff;
   --fg: #1c1c1e;
-  --fg-secondary: #6c6c70;
+  --fg-secondary: #8e8e93;
   --primary: #007aff;
   --primary-hover: #0066d6;
   --primary-subtle: rgba(0, 122, 255, 0.08);
@@ -25,12 +25,26 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea {
+  border: none;
+  outline: none;
+  font-family: inherit;
 }
 
 #root {
@@ -41,260 +55,757 @@ body {
   padding: 16px;
 }
 
+/* ── Screen (iOS card) ────────────────────────── */
+
 .screen {
   width: 100%;
-  max-width: 560px;
+  max-width: 420px;
   background: var(--surface);
   border-radius: 20px;
-  padding: 36px;
   box-shadow: var(--shadow-lg);
   animation: screenIn 0.3s ease;
+  overflow: hidden;
 }
 
 @keyframes screenIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+/* ── iOS Nav ──────────────────────────────────── */
+
+.ios-nav {
+  padding: 20px 20px 12px;
+  flex-shrink: 0;
+}
+
+.ios-nav__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ios-nav__action {
+  background: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 4px 0;
+  border-radius: 0;
+}
+
+.ios-nav__action:hover { background: none; box-shadow: none; opacity: 0.7; }
+.ios-nav__action:active { transform: none; }
+
+.ios-nav__add {
+  background: none;
+  color: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 300;
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 0;
+  letter-spacing: -1px;
+}
+
+.ios-nav__add:hover { background: none; box-shadow: none; opacity: 0.7; }
+.ios-nav__add:active { transform: none; }
+
+.ios-nav__title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+/* ── iOS Search ──────────────────────────────── */
+
+.ios-search {
+  position: relative;
+  width: 100%;
+}
+
+.ios-search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.ios-search__input {
+  width: 100%;
+  padding: 10px 14px 10px 36px;
+  border-radius: 12px;
+  border: none;
+  background: var(--bg);
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+
+.ios-search__input:focus { outline: none; box-shadow: none; }
+
+/* ── iOS Content area ────────────────────────── */
+
+.ios-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── iOS Vault screen ────────────────────────── */
+
+.ios-screen {
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+  min-height: 500px;
+  max-height: 760px;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* ── iOS Entry list ──────────────────────────── */
+
+.ios-entry-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Swipeable entry wrapper ─────────────────── */
+
+.ios-entry-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
   margin-bottom: 8px;
 }
 
-h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+.ios-entry-delete-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.warning {
-  background: var(--error-subtle);
-  color: var(--error);
+.ios-entry-delete-btn {
+  background: var(--error);
+  color: #fff;
+  border: none;
   font-size: 0.8rem;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 20px;
+  font-weight: 600;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 12px 12px 0;
+}
+
+.ios-entry-delete-btn:hover { background: #d62d20; box-shadow: none; }
+.ios-entry-delete-btn:active { transform: none; }
+
+/* ── iOS Entry card ──────────────────────────── */
+
+.ios-entry {
+  position: relative;
+  background: var(--surface);
+  border-radius: 12px;
+  z-index: 1;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ios-entry--swiping { transition: none; }
+
+.ios-entry__main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.ios-entry__main:active { background: var(--bg); }
+
+.ios-entry__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), #5856d6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.ios-entry__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ios-entry__label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-entry__detail {
+  font-size: 0.82rem;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-entry__chevron {
+  font-size: 1.3rem;
+  color: var(--fg-secondary);
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+.ios-entry__password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.ios-entry__password-text {
+  flex: 1;
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-entry__pw-btn {
+  background: none;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.ios-entry__pw-btn:hover { background: var(--primary-subtle); box-shadow: none; }
+.ios-entry__pw-btn:active { transform: none; }
+
+/* ── iOS Empty state ─────────────────────────── */
+
+.ios-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.ios-empty-state__icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.7; }
+.ios-empty-state__title { font-size: 1.1rem; font-weight: 600; color: var(--fg); margin-bottom: 6px; }
+.ios-empty-state__desc { font-size: 0.85rem; color: var(--fg-secondary); }
+
+/* ── iOS Centered screens (Lock / Setup) ─────── */
+
+.ios-center-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 32px 40px;
+  text-align: center;
+}
+
+.ios-center-screen__icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+
+.ios-center-screen__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.ios-center-screen__subtitle {
+  font-size: 0.9rem;
+  color: var(--fg-secondary);
+  margin-bottom: 28px;
+  max-width: 280px;
   line-height: 1.4;
 }
 
-form {
+.ios-center-screen form {
+  width: 100%;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-label {
+/* ── iOS Form inputs ─────────────────────────── */
+
+.ios-input-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.85rem;
+}
+
+.ios-input-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--fg-secondary);
 }
 
-input, textarea, select {
+.ios-input {
+  width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
+  border: none;
+  background: var(--bg);
   font-size: 1rem;
   font-family: inherit;
-  background: var(--bg);
   color: var(--fg);
-  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-input:focus, textarea:focus, select:focus {
+.ios-input:focus {
   outline: none;
-  border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-subtle);
   background: var(--surface);
 }
 
-textarea {
-  resize: vertical;
+.ios-input--error {
+  box-shadow: 0 0 0 3px var(--error-subtle);
 }
 
-button {
-  padding: 12px 20px;
+/* ── iOS Alert / Warning ─────────────────────── */
+
+.ios-alert {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.ios-alert--warning {
+  background: var(--error-subtle);
+  color: var(--error);
+  text-align: left;
+}
+
+.ios-alert--error {
+  background: var(--error-subtle);
+  color: var(--error);
+  text-align: center;
+  font-weight: 500;
+}
+
+.ios-alert--success {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--success);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ── iOS Primary button ──────────────────────── */
+
+.ios-btn-primary {
+  width: 100%;
+  padding: 14px 20px;
   background: var(--primary);
   color: #fff;
   border: none;
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  border-radius: 12px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: background var(--transition), transform var(--transition);
   -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-  background: var(--primary-hover);
-  box-shadow: var(--shadow-sm);
+.ios-btn-primary:hover { background: var(--primary-hover); box-shadow: none; }
+.ios-btn-primary:active { transform: scale(0.98); }
+
+.ios-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
-button:active {
-  transform: scale(0.98);
+/* ── iOS Secondary button ────────────────────── */
+
+.ios-btn-secondary {
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  -webkit-tap-highlight-color: transparent;
 }
 
-button:disabled {
+.ios-btn-secondary:hover { background: var(--primary-subtle); box-shadow: none; }
+.ios-btn-secondary:active { transform: scale(0.98); }
+
+.ios-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── iOS Form section card ───────────────────── */
+
+.ios-form-section {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios-form-section__header {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-secondary);
+  padding: 0 16px 8px;
+}
+
+.ios-form-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+
+.ios-form-row + .ios-form-row {
+  border-top: 1px solid var(--border);
+}
+
+.ios-form-row__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.ios-form-row .ios-input {
+  flex: 1;
+  padding: 8px 0;
+  background: transparent;
+  font-size: 1rem;
+}
+
+.ios-form-row .ios-input:focus {
+  box-shadow: none;
+}
+
+.ios-form-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.ios-form-row--stacked .ios-form-row__label {
+  width: auto;
+}
+
+/* ── iOS Password field ──────────────────────── */
+
+.ios-pw-field {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+.ios-pw-field .ios-input {
+  flex: 1;
+  background: transparent;
+  border-radius: 0;
+  padding: 12px 0;
+}
+
+.ios-pw-field .ios-input:focus {
+  box-shadow: none;
+}
+
+.ios-pw-field__btn {
+  background: none;
+  color: var(--primary);
+  padding: 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.ios-pw-field__btn:hover { background: var(--primary-subtle); box-shadow: none; }
+.ios-pw-field__btn:active { transform: none; }
+
+.ios-pw-field__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ios-pw-field__divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── iOS Notes textarea ──────────────────────── */
+
+.ios-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--bg);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--fg);
+  resize: vertical;
+}
+
+.ios-textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-subtle);
+  background: var(--surface);
+}
+
+/* ── iOS Form actions ────────────────────────── */
+
+.ios-form-actions {
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.ios-form-actions button {
+  flex: 1;
+}
+
+/* ── iOS Password generator ──────────────────── */
+
+.ios-generator {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ios-generator__length {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ios-generator__length-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  flex-shrink: 0;
+  min-width: 70px;
+}
+
+.ios-generator__length-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+  min-width: 28px;
+  text-align: right;
+}
+
+.ios-generator__length input[type="range"] {
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  border: none;
+  accent-color: var(--primary);
+}
+
+.ios-generator__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ios-generator__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.ios-generator__toggle:has(input:checked) {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+.ios-generator__toggle input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+.ios-generator__toggle:hover {
+  background: var(--border);
+}
+
+.ios-generator__toggle:has(input:checked):hover {
+  background: rgba(0, 122, 255, 0.12);
+}
+
+/* ── iOS Settings ────────────────────────────── */
+
+.ios-settings-alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.ios-settings-alert--success { background: rgba(52, 199, 89, 0.1); color: var(--success); }
+.ios-settings-alert--error { background: var(--error-subtle); color: var(--error); }
+
+.ios-settings-group { margin-bottom: 20px; }
+
+.ios-settings-group__header {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-secondary);
+  padding: 0 16px 8px;
+}
+
+.ios-settings-group__card {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  width: 100%;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.ios-settings-row:hover { background: var(--bg); box-shadow: none; }
+.ios-settings-row:active { transform: none; }
+
+.ios-settings-row:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
 
-.error {
-  color: var(--error);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-/* ── Vault view ──────────────────────────────── */
-
-.vault-view__header {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  align-items: center;
-  position: relative;
-}
-
-.vault-view__header .search-input {
-  padding-left: 38px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.vault-view__header::before {
-  content: '🔍';
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.9rem;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.search-input {
-  flex: 1;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--bg);
-  font-size: 0.95rem;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-subtle);
-  background: var(--surface);
-}
-
-.btn-add {
-  white-space: nowrap;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-}
-
-/* ── Entry list ──────────────────────────────── */
-
-.empty-state {
-  color: var(--fg-secondary);
+.ios-settings-row__icon {
+  font-size: 1.3rem;
+  width: 28px;
   text-align: center;
-  margin-top: 40px;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.entry-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.entry-card {
-  background: var(--bg);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  transition: box-shadow var(--transition), transform var(--transition);
-  cursor: default;
-  animation: cardIn 0.3s ease both;
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.entry-card:hover {
-  box-shadow: var(--shadow-sm);
-}
-
-.entry-card__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.entry-card__label {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--fg);
-}
-
-.entry-card__actions {
-  display: flex;
-  gap: 6px;
   flex-shrink: 0;
 }
 
-.entry-card__detail {
-  font-size: 0.85rem;
-  color: var(--fg-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
-}
-
-.entry-card__password-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-
-.entry-card__password {
+.ios-settings-row__info {
   flex: 1;
-  font-family: 'SF Mono', SFMono-Regular, ui-monospace, 'DejaVu Sans Mono', Menlo, monospace;
-  font-size: 0.85rem;
-  color: var(--fg);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* ── Buttons ──────────────────────────────────── */
+.ios-settings-row__label { font-size: 0.95rem; font-weight: 500; color: var(--fg); }
+.ios-settings-row__desc { font-size: 0.78rem; color: var(--fg-secondary); }
+
+.ios-settings-row__action {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.ios-settings-row__divider {
+  height: 1px;
+  background: var(--border);
+  margin-left: 58px;
+}
+
+.ios-settings-row__toggle {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 16px;
+  background: var(--border);
+  color: var(--fg-secondary);
+  flex-shrink: 0;
+  width: auto;
+}
+
+.ios-settings-row__toggle:hover { background: #d1d1d6; box-shadow: none; }
+
+.ios-settings-row__toggle--on { background: var(--primary); color: #fff; }
+.ios-settings-row__toggle--on:hover { background: var(--primary-hover); }
+
+.ios-settings-footer {
+  text-align: center;
+  padding: 24px 0 8px;
+  font-size: 0.78rem;
+  color: var(--fg-secondary);
+  opacity: 0.6;
+}
+
+/* ── Legacy helpers (kept for compatibility) ─── */
 
 .btn-sm {
   padding: 6px 12px;
@@ -303,264 +814,31 @@ button:disabled {
   border-radius: 8px;
 }
 
-.btn-danger {
-  background: var(--error);
-}
-
-.btn-danger:hover {
-  background: #d62d20;
-}
-
 .btn-cancel {
   background: transparent;
   color: var(--fg);
   border: 1.5px solid var(--border);
 }
 
-.btn-cancel:hover {
-  background: var(--bg);
-  box-shadow: none;
-}
+.btn-cancel:hover { background: var(--bg); box-shadow: none; }
 
-/* ── Entry form ───────────────────────────────── */
-
-.entry-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.entry-form textarea {
-  padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  font-family: inherit;
-  background: var(--bg);
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.entry-form textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-subtle);
-  background: var(--surface);
-}
-
-.password-field {
-  display: flex;
-  gap: 6px;
-}
-
-.password-field input {
-  flex: 1;
-}
-
-.entry-form__actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.entry-form__actions button {
-  flex: 1;
-  border-radius: 10px;
-}
-
-/* ── Password generator ────────────────────────── */
-
-.password-generator {
-  background: var(--bg);
-  border-radius: var(--radius);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.generator-row label {
+.error {
+  color: var(--error);
   font-size: 0.85rem;
-  gap: 6px;
-}
-
-.generator-row input[type="range"] {
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  border: none;
-  accent-color: var(--primary);
-}
-
-.generator-toggles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.generator-toggles label {
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.generator-toggles input[type="checkbox"] {
-  accent-color: var(--primary);
-}
-
-/* ── Vault view footer ────────────────────────── */
-
-.vault-view__footer {
-  margin-top: 24px;
-  text-align: center;
-}
-
-.vault-view__footer button {
-  padding: 8px 20px;
-  font-size: 0.85rem;
-}
-
-/* ── Settings panel ────────────────────────────── */
-
-.settings-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.settings-panel__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.settings-panel__header h1 {
-  margin-bottom: 0;
-}
-
-.settings-panel__section {
-  background: var(--bg);
-  border-radius: var(--radius);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.settings-panel__section h2 {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.settings-panel__desc {
-  font-size: 0.85rem;
-  color: var(--fg-secondary);
-  line-height: 1.4;
-}
-
-.settings-panel__message {
-  font-size: 0.85rem;
-  text-align: center;
   font-weight: 500;
 }
 
-.settings-panel__success {
-  color: var(--success);
-}
+/* ── Responsive ──────────────────────────────── */
 
-/* ── Lock screen ────────────────────────────── */
-
-.lock-screen {
-  text-align: center;
-}
-
-.lock-screen__icon {
-  font-size: 3rem;
-  margin-bottom: 12px;
-}
-
-.lock-screen h1 {
-  text-align: center;
-  margin-bottom: 4px;
-}
-
-.lock-screen__subtitle {
-  color: var(--fg-secondary);
-  font-size: 0.9rem;
-  margin-bottom: 24px;
-}
-
-.lock-screen form {
-  text-align: left;
-  margin-bottom: 0;
-}
-
-.lock-screen__biometric {
-  margin-top: 20px;
-}
-
-.lock-screen__biometric hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin-bottom: 16px;
-}
-
-.btn-biometric {
-  width: 100%;
-  background: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
-  font-weight: 600;
-  padding: 12px 20px;
-}
-
-.btn-biometric:hover {
-  background: var(--primary-subtle);
-  box-shadow: none;
-}
-
-/* ── Setup screen ────────────────────────────── */
-
-.setup-screen {
-  text-align: center;
-}
-
-.setup-screen__icon {
-  font-size: 3rem;
-  margin-bottom: 12px;
-}
-
-.setup-screen h1 {
-  margin-bottom: 4px;
-}
-
-.setup-screen__desc {
-  color: var(--fg-secondary);
-  font-size: 0.9rem;
-  margin-bottom: 16px;
-}
-
-.setup-screen form {
-  text-align: left;
-}
-
-.setup-screen .warning {
-  text-align: left;
+@media (max-width: 480px) {
+  .screen { border-radius: 0; }
+  .ios-center-screen { padding: 40px 24px 32px; }
+  .ios-nav { padding: 16px 16px 10px; }
+  .ios-content { padding: 0 16px 16px; }
 }
 
 /* ── Scrollbar styling ────────────────────────── */
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

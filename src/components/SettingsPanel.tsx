@@ -3,9 +3,6 @@ import { useVault } from '../context/VaultContext';
 import { exportVault, importVault } from '../export';
 import { isPRFSupported } from '../biometric';
 
-// Settings panel shown inside VaultView: export/import controls and biometric toggle.
-// Uses window.prompt for password entry (no custom modal needed) and
-// a hidden <input type="file"> for selecting import files.
 export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const { state, importEntries, setupBiometric, disableBiometric } = useVault();
   const [exporting, setExporting] = useState(false);
@@ -15,7 +12,6 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const [bioBusy, setBioBusy] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Detect PRF support once on mount to decide whether to show the biometric toggle
   useEffect(() => {
     isPRFSupported().then(setPrfSupported);
   }, []);
@@ -103,68 +99,92 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="screen settings-panel">
-      <div className="settings-panel__header">
-        <h1>Settings</h1>
-        <button className="btn-sm btn-cancel" onClick={onClose}>Back</button>
-      </div>
-
-      <div className="settings-panel__section">
-        <h2>Export vault</h2>
-        <p className="settings-panel__desc">Download your vault as an encrypted JSON file.</p>
-        <button onClick={handleExport} disabled={exporting}>
-          {exporting ? 'Exporting…' : 'Export vault'}
-        </button>
-      </div>
-
-      <div className="settings-panel__section">
-        <h2>Import vault</h2>
-        <p className="settings-panel__desc">Restore entries from a previously exported file.</p>
-        <button onClick={handleImportClick} disabled={importing}>
-          {importing ? 'Importing…' : 'Import vault'}
-        </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".json"
-          style={{ display: 'none' }}
-          onChange={handleFileChange}
-        />
-      </div>
-
-      {(prfSupported || state.hasBiometric) && (
-        <div className="settings-panel__section">
-          <h2>Biometric unlock</h2>
-          <p className="settings-panel__desc">
-            {state.hasBiometric
-              ? 'Face ID / Touch ID is enabled. You can unlock the vault without typing your master password.'
-              : 'Enable Face ID / Touch ID to unlock the vault without typing your master password.'}
-          </p>
-          <button
-            onClick={state.hasBiometric ? handleDisableBiometric : handleEnableBiometric}
-            disabled={bioBusy}
-            className={state.hasBiometric ? 'btn-danger' : ''}
-          >
-            {bioBusy
-              ? 'Working…'
-              : state.hasBiometric
-                ? 'Disable Face ID / Touch ID'
-                : 'Enable Face ID / Touch ID'}
-          </button>
+    <div className="screen ios-screen">
+      <div className="ios-nav">
+        <div className="ios-nav__top">
+          <span />
+          <button className="ios-nav__action" onClick={onClose}>Done</button>
         </div>
-      )}
+        <h1 className="ios-nav__title">Settings</h1>
+      </div>
 
-      {message && (
-        <p className={`settings-panel__message ${message.type === 'error' ? 'error' : 'settings-panel__success'}`}>
-          {message.text}
-        </p>
-      )}
+      <div className="ios-content">
+        {message && (
+          <div className={`ios-settings-alert ${message.type === 'error' ? 'ios-settings-alert--error' : 'ios-settings-alert--success'}`}>
+            {message.text}
+          </div>
+        )}
+
+        <div className="ios-settings-group">
+          <h3 className="ios-settings-group__header">Data</h3>
+          <div className="ios-settings-group__card">
+            <button className="ios-settings-row" onClick={handleExport} disabled={exporting}>
+              <span className="ios-settings-row__icon">📤</span>
+              <div className="ios-settings-row__info">
+                <span className="ios-settings-row__label">Export Vault</span>
+                <span className="ios-settings-row__desc">Download as encrypted JSON</span>
+              </div>
+              <span className="ios-settings-row__action">
+                {exporting ? 'Exporting…' : 'Export'}
+              </span>
+            </button>
+            <div className="ios-settings-row__divider" />
+            <button className="ios-settings-row" onClick={handleImportClick} disabled={importing}>
+              <span className="ios-settings-row__icon">📥</span>
+              <div className="ios-settings-row__info">
+                <span className="ios-settings-row__label">Import Vault</span>
+                <span className="ios-settings-row__desc">Restore from exported file</span>
+              </div>
+              <span className="ios-settings-row__action">
+                {importing ? 'Importing…' : 'Import'}
+              </span>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              style={{ display: 'none' }}
+              onChange={handleFileChange}
+            />
+          </div>
+        </div>
+
+        {(prfSupported || state.hasBiometric) && (
+          <div className="ios-settings-group">
+            <h3 className="ios-settings-group__header">Security</h3>
+            <div className="ios-settings-group__card">
+              <div className="ios-settings-row">
+                <span className="ios-settings-row__icon">🔒</span>
+                <div className="ios-settings-row__info">
+                  <span className="ios-settings-row__label">
+                    {state.hasBiometric ? 'Biometric Unlock' : 'Enable Biometrics'}
+                  </span>
+                  <span className="ios-settings-row__desc">
+                    {state.hasBiometric
+                      ? 'Face ID / Touch ID is active'
+                      : 'Unlock with Face ID / Touch ID'}
+                  </span>
+                </div>
+                <button
+                  className={`ios-settings-row__toggle ${state.hasBiometric ? 'ios-settings-row__toggle--on' : ''}`}
+                  onClick={state.hasBiometric ? handleDisableBiometric : handleEnableBiometric}
+                  disabled={bioBusy}
+                >
+                  {bioBusy ? '…' : state.hasBiometric ? 'On' : 'Off'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="ios-settings-footer">
+          Password Manager v2
+        </div>
+      </div>
     </div>
   );
 }
 
-// Merge imported entries into existing entries.
-// When IDs collide, the imported entry wins (more recent).
 function mergeEntries(existing: import('../types').VaultEntry[], imported: import('../types').VaultEntry[]): import('../types').VaultEntry[] {
   const map = new Map(existing.map(e => [e.id, e]));
   for (const entry of imported) {

@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { useVault } from '../context/VaultContext';
 
-// Lock screen shown when a vault exists but is locked
-// User enters their master password to unlock; only shows a generic "Incorrect password" on failure
-// The loading state prevents double-submit while the async unlock is in progress
-// A biometric unlock button appears when a wrapped key record exists in storage
 export default function LockScreen() {
   const { state, unlockVault, unlockBiometric } = useVault();
   const [password, setPassword] = useState('');
@@ -37,38 +33,41 @@ export default function LockScreen() {
     }
   };
 
+  const busy = loading || bioLoading;
+
   return (
-    <div className="screen lock-screen">
-      <div className="lock-screen__icon">🔐</div>
-      <h1>Password Manager</h1>
-      <p className="lock-screen__subtitle">Enter your master password to unlock</p>
+    <div className="screen ios-center-screen">
+      <div className="ios-center-screen__icon">🔐</div>
+      <h1 className="ios-center-screen__title">Password Manager</h1>
+      <p className="ios-center-screen__subtitle">Enter your master password to unlock</p>
       <form onSubmit={handleSubmit}>
-        <label>
-          Master Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoFocus
-            disabled={loading || bioLoading}
-          />
-        </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" disabled={loading || bioLoading}>
+        <div className="ios-input-group">
+          <label>
+            Master Password
+            <input
+              className={`ios-input ${error ? 'ios-input--error' : ''}`}
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoFocus
+              disabled={busy}
+            />
+          </label>
+        </div>
+        {error && <div className="ios-alert ios-alert--error">{error}</div>}
+        <button className="ios-btn-primary" type="submit" disabled={busy}>
           {loading ? 'Unlocking…' : 'Unlock'}
         </button>
       </form>
       {state.hasBiometric && (
-        <div className="lock-screen__biometric">
-          <hr />
-          <button
-            className="btn-biometric"
-            onClick={handleBiometric}
-            disabled={loading || bioLoading}
-          >
-            {bioLoading ? 'Authenticating…' : 'Unlock with Face ID / Touch ID'}
-          </button>
-        </div>
+        <button
+          className="ios-btn-secondary"
+          onClick={handleBiometric}
+          disabled={busy}
+          style={{ marginTop: 4 }}
+        >
+          {bioLoading ? 'Authenticating…' : 'Unlock with Face ID / Touch ID'}
+        </button>
       )}
     </div>
   );

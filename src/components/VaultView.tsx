@@ -6,7 +6,6 @@ import EntryList from './EntryList';
 import EntryForm from './EntryForm';
 import SettingsPanel from './SettingsPanel';
 
-// Unlocked vault screen: toggles between the entry list, the add/edit form, and settings
 export default function VaultView() {
   const { deleteEntry } = useVault();
   const [editingEntry, setEditingEntry] = useState<VaultEntry | null>(null);
@@ -27,7 +26,7 @@ export default function VaultView() {
     await deleteEntry(id);
   };
 
-  const handleSave = async (entry: VaultEntry) => {
+  const handleSave = async (_entry: VaultEntry) => {
     setShowForm(false);
     setEditingEntry(null);
   };
@@ -53,14 +52,19 @@ export default function VaultView() {
   }
 
   return (
-    <div className="screen vault-view">
-      <div className="vault-view__header">
+    <div className="screen ios-screen">
+      <div className="ios-nav">
+        <div className="ios-nav__top">
+          <button className="ios-nav__action" onClick={() => setShowSettings(true)}>
+            Settings
+          </button>
+          <button className="ios-nav__add" onClick={handleAdd}>+</button>
+        </div>
+        <h1 className="ios-nav__title">Passwords</h1>
         <SearchBar />
-        <button className="btn-add" onClick={handleAdd}>Add Entry</button>
       </div>
-      <EntryList onEdit={handleEdit} onDelete={handleDelete} />
-      <div className="vault-view__footer">
-        <button className="btn-sm btn-cancel" onClick={() => setShowSettings(true)}>Settings</button>
+      <div className="ios-content">
+        <EntryList onEdit={handleEdit} onDelete={handleDelete} />
       </div>
     </div>
   );

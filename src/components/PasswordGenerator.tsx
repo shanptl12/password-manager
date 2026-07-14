@@ -4,8 +4,6 @@ interface PasswordGeneratorProps {
   onGenerate: (password: string) => void;
 }
 
-// Generates random passwords with configurable length and character sets
-// Uses crypto.getRandomValues for secure randomness
 export default function PasswordGenerator({ onGenerate }: PasswordGeneratorProps) {
   const [length, setLength] = useState(20);
   const [useUpper, setUseUpper] = useState(true);
@@ -36,26 +34,39 @@ export default function PasswordGenerator({ onGenerate }: PasswordGeneratorProps
   };
 
   return (
-    <div className="password-generator">
-      <div className="generator-row">
-        <label>
-          Length: {length}
-          <input
-            type="range"
-            min={8}
-            max={64}
-            value={length}
-            onChange={(e) => setLength(Number(e.target.value))}
-          />
+    <div className="ios-generator">
+      <div className="ios-generator__length">
+        <span className="ios-generator__length-label">Length</span>
+        <input
+          type="range"
+          min={8}
+          max={64}
+          value={length}
+          onChange={(e) => setLength(Number(e.target.value))}
+        />
+        <span className="ios-generator__length-value">{length}</span>
+      </div>
+      <div className="ios-generator__toggles">
+        <label className="ios-generator__toggle">
+          <input type="checkbox" checked={useUpper} onChange={(e) => setUseUpper(e.target.checked)} />
+          A-Z
+        </label>
+        <label className="ios-generator__toggle">
+          <input type="checkbox" checked={useLower} onChange={(e) => setUseLower(e.target.checked)} />
+          a-z
+        </label>
+        <label className="ios-generator__toggle">
+          <input type="checkbox" checked={useDigits} onChange={(e) => setUseDigits(e.target.checked)} />
+          0-9
+        </label>
+        <label className="ios-generator__toggle">
+          <input type="checkbox" checked={useSymbols} onChange={(e) => setUseSymbols(e.target.checked)} />
+          #!@
         </label>
       </div>
-      <div className="generator-row generator-toggles">
-        <label><input type="checkbox" checked={useUpper} onChange={(e) => setUseUpper(e.target.checked)} /> A-Z</label>
-        <label><input type="checkbox" checked={useLower} onChange={(e) => setUseLower(e.target.checked)} /> a-z</label>
-        <label><input type="checkbox" checked={useDigits} onChange={(e) => setUseDigits(e.target.checked)} /> 0-9</label>
-        <label><input type="checkbox" checked={useSymbols} onChange={(e) => setUseSymbols(e.target.checked)} /> Symbols</label>
-      </div>
-      <button onClick={generate}>Generate</button>
+      <button className="ios-btn-primary" onClick={generate} style={{ marginTop: 4 }}>
+        Generate Password
+      </button>
     </div>
   );
 }

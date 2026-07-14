@@ -1,15 +1,17 @@
 import { useVault } from '../context/VaultContext';
 
-// Persistent search input that dispatches filter queries to VaultContext
 export default function SearchBar() {
   const { setSearchQuery } = useVault();
 
   return (
-    <input
-      className="search-input"
-      type="search"
-      placeholder="Search entries…"
-      onChange={(e) => setSearchQuery(e.target.value)}
-    />
+    <div className="ios-search">
+      <span className="ios-search__icon">🔍</span>
+      <input
+        className="ios-search__input"
+        type="search"
+        placeholder="Search"
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+    </div>
   );
 }
